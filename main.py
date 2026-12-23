@@ -105,4 +105,6 @@ def process_raw():
     return redirect(url_for("progress"))
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    # Só nesta máquina e sem o modo de depuração: a tela recebe a senha do SUAP,
+    # e o console do Werkzeug executa código de quem alcançar a porta.
+    app.run(debug=False, host="127.0.0.1", port=5000)

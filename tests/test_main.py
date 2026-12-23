@@ -3,6 +3,9 @@
 Sem rede e sem navegador: fetch_campus_list e o worker de segundo plano são
 trocados por dublês. A credencial é inventada; nenhum login real acontece.
 """
+import runpy
+
+import flask
 import pytest
 
 import main
@@ -87,3 +90,12 @@ def test_novo_login_descarta_a_credencial_anterior(cliente):
     _, segunda = conteudo_do_cookie(cliente)
     assert primeira["credencial"] != segunda["credencial"]
     assert list(main._credenciais) == [segunda["credencial"]]
+
+
+def test_servidor_so_atende_esta_maquina_e_sem_depurador(monkeypatch):
+    chamadas = []
+    monkeypatch.setattr(flask.Flask, "run", lambda self, **kw: chamadas.append(kw))
+    runpy.run_path(main.__file__, run_name="__main__")
+    assert len(chamadas) == 1
+    assert chamadas[0]["host"] == "127.0.0.1"
+    assert not chamadas[0].get("debug")

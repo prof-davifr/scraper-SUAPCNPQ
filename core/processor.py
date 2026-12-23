@@ -137,7 +137,9 @@ def process_all_raw_data(raw_dir, processed_dir, state_callback=None):
     
     # Agrupar arquivos por campus
     campus_files = defaultdict(list)
-    for filename in os.listdir(raw_dir):
+    # Do download mais antigo para o mais novo: a deduplicação fica com a última
+    # versão de cada registro, e a ordem do os.listdir é arbitrária.
+    for filename in sorted(os.listdir(raw_dir), key=lambda n: os.path.getmtime(os.path.join(raw_dir, n))):
         if filename.endswith(".xls"):
             match = re.match(r'^([A-Z]+)-', filename)
             if match:
