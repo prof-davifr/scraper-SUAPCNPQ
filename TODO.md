@@ -37,7 +37,7 @@ consome mais — desde ago/2026 a aba de Inovação vem do INPI.
 - [x] **Interface Flask em três etapas** (login → setup → progresso) com
       execução em segundo plano (`core/background.py`) e `scripts/start.sh`
       criando venv, instalando dependências e o Chromium do Playwright.
-- [x] **`AGENTS.md`** (commit `4f893a7`, 21/07/2026) — fonte, abas coletadas,
+- [x] **`AGENTS.md`** (commit `4b8b6fc`, 21/07/2026) — fonte, abas coletadas,
       lista de campi, saída e projeto consumidor.
 
 ### Rodada de 21/08/2026
@@ -134,8 +134,8 @@ consome mais — desde ago/2026 a aba de Inovação vem do INPI.
       decidir o runner junto com o `scraper-DGP`.
 - [x] **Sem CI e sem teste automatizado.**
       Resolvido entre 20/09 e 18/10/2026 (marcado em 18/10/2026).
-      `.github/workflows/ci.yml` (commit `72b7c79`) compila e importa os módulos
-      e roda `pytest`; `tests/test_siglas.py` (commit `dd5c26e`) já passa
+      `.github/workflows/ci.yml` (commit `4d35551`) compila e importa os módulos
+      e roda `pytest`; `tests/test_siglas.py` (commit `835ddf5`) já passa
       `merge_production_data` sobre uma planilha mínima, sem dado pessoal, e
       `tests/test_main.py` cobre a sessão do Flask — 17 testes, sem rede.
       Observação: o `.venv` local está quebrado (foi criado noutro diretório,
@@ -194,7 +194,7 @@ consome mais — desde ago/2026 a aba de Inovação vem do INPI.
       arquivos, 54 MB; `*-2000-2026.xls` (25 arquivos, 39 MB, mar–mai/2026) é a
       única cópia bruta dos anos anteriores a 2023; `2023-2023` a `2026-2026`
       (≈9 MB, 06–08/08) e `2024-2026` (6 MB, 21/08) se sobrepõem. O risco das
-      siglas antigas caiu: desde `dd5c26e` o `merge_production_data` converte
+      siglas antigas caiu: desde `835ddf5` o `merge_production_data` converte
       FSA/PAF/VDC em FS/PA/VC, então o reprocessamento em lote mescla nos
       mestres certos. Restam em `data/processed/` os mestres obsoletos
       `FSA.xlsx`, `PAF.xlsx` e `VDC.xlsx`, que o `--sincronizar` já ignora.
