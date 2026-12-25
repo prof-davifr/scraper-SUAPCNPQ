@@ -17,7 +17,9 @@ SUAP (relatório por campus)  →  data/processed/{SIGLA}.xlsx  →  dashboard-p
  (credencial + rede do IFBA)      (merge incremental)          (cópia + build)
 ```
 
-Última coleta: **21/08/2026** (2024–2026, 30 siglas). Último commit: **18/10/2026**.
+Última coleta: **22/12/2026** (2025 e 2026, 27 siglas com produção; PO e IFBA sem
+tabela). Desde 19/10/2026 a coleta e a cópia para o dashboard são mensais e
+automáticas nesta máquina (timer `coleta-suap` do `dashboard-prpgi`).
 A aba "Registros e Patentes" continua sendo baixada, mas o dashboard não a
 consome mais — desde ago/2026 a aba de Inovação vem do INPI.
 
@@ -185,7 +187,8 @@ consome mais — desde ago/2026 a aba de Inovação vem do INPI.
       Inovação do INPI e ignora essa aba. O `README.md` documenta só a interface
       web: não menciona o `.env`, o modo CLI, o `SUAP_TABLE_TIMEOUT_MIN` nem a
       sincronização com o dashboard, e ainda traz uma URL de clone genérica.
-- [ ] **`data/raw/` acumula 158 `.xls` (~55 MB) sem política de expurgo** — seis
+- [ ] **Decidir o que guardar em `data/raw/`: 163 `.xls` (56 MB em 25/12/2026) sem
+      política de expurgo** — seis
       períodos por campus (2000-2026, 2023-2023, 2024-2024, 2024-2026, 2025-2025,
       2026-2026). É só disco local, porque `data/` está no `.gitignore`, mas o
       reprocessamento em lote do `processor.py` varre tudo e recriaria os mestres
@@ -202,3 +205,7 @@ consome mais — desde ago/2026 a aba de Inovação vem do INPI.
       período, apagar os anuais 2024–2026 já cobertos pelo `2024-2026` de
       21/08 e tirar de `data/processed/` os três mestres obsoletos (mover para
       um arquivo morto fora da árvore) — economia pequena; o ganho é clareza.
+      **25/12/2026:** a coleta mensal regravou `2025-2025` e `2026-2026` em 22/12,
+      e eles agora são mais novos que o `2024-2026` de 21/08. Dos anuais, só o
+      `2024-2024` (07/08) continua coberto pelo `2024-2026`; não apagar os de
+      2025 e 2026. Os três mestres obsoletos continuam em `data/processed/`.
